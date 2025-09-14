@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="../photo/logo-DKbh7lOl.png" > 
+    <title>صفحة تسجيل الدخول وإنشاء حساب</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            direction: rtl;
+            text-align: right;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        .switch-form a {
+            color: #007bff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+        #personalPage {
+            display: none;
+            text-align: center;
+        }
+        #personalPage h2 {
+            color: #28a745;
+        }
+        #personalPage p {
+            font-size: 1.1em;
+            color: #333;
+        }
+        #logoutButton {
+            background-color: #dc3545;
+        }
+        #logoutButton:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loginFormContainer">
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">البريد الإلكتروني أو اسم المستخدم:</label>
+                    <input type="text" id="loginEmail" name="loginEmail" required>
+                    <div class="error-message" id="loginEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور:</label>
+                    <input type="password" id="loginPassword" name="loginPassword" required>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+                <button type="submit">تسجيل الدخول</button>
+            </form>
+            <div class="switch-form">
+                ليس لديك حساب؟ <a id="showSignup">إنشاء حساب جديد</a>
+            </div>
+        </div>
+
+        <div id="signupFormContainer" style="display: none;">
+            <h2>إنشاء حساب</h2>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupUsername">اسم المستخدم:</label>
+                    <input type="text" id="signupUsername" name="signupUsername" required>
+                    <div class="error-message" id="signupUsernameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">البريد الإلكتروني:</label>
+                    <input type="email" id="signupEmail" name="signupEmail" required>
+                    <div class="error-message" id="signupEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">كلمة المرور:</label>
+                    <input type="password" id="signupPassword" name="signupPassword" required>
+                    <div class="error-message" id="signupPasswordError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">تأكيد كلمة المرور:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+                <button type="submit">إنشاء حساب</button>
+            </form>
+            <div class="switch-form">
+                لديك حساب بالفعل؟ <a id="showLogin">تسجيل الدخول</a>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        const loginFormContainer = document.getElementById('loginFormContainer');
+        const signupFormContainer = document.getElementById('signupFormContainer');        const showSignupLink = document.getElementById('showSignup');
+        const showLoginLink = document.getElementById('showLogin');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm')
+
+        // Dummy user data for demonstration
+        const users = [
+            { username: 'testuser', email: 'test@example.com', password: 'password123' }
+        ];
+
+        showSignupLink.addEventListener('click', () => {
+            loginFormContainer.style.display = 'none';
+            signupFormContainer.style.display = 'block';
+        });
+
+        showLoginLink.addEventListener('click', () => {
+            signupFormContainer.style.display = 'none';
+            loginFormContainer.style.display = 'block';
+        });
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function hideError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.style.display = 'none';
+        }
+
+        function validateEmail(email) {
+            const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            const loginEmail = loginForm.loginEmail.value.trim();
+            const loginPassword = loginForm.loginPassword.value.trim();
+
+            hideError('loginEmailError');
+            hideError('loginPasswordError');
+
+            if (loginEmail === '') {
+                showError('loginEmailError', 'البريد الإلكتروني أو اسم المستخدم مطلوب.');
+                isValid = false;
+            }
+
+            if (loginPassword === '') {
+                showError('loginPasswordError', 'كلمة المرور مطلوبة.');
+                isValid = false;
+            }
+
+            if (isValid) {
+                const user = users.find(u => (u.email === loginEmail || u.username === loginEmail) && u.password === loginPassword);
+                if (user) {
+                    alert('تم تسجيل الدخول بنجاح! سيتم توجيهك إلى صفحتك الشخصية.');
+                    window.location.href = 'KAYT.html';
+                } else {
+                    showError('loginEmailError', 'اسم المستخدم/البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+                }
+            }
+        });
+
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            const signupUsername = signupForm.signupUsername.value.trim();
+            const signupEmail = signupForm.signupEmail.value.trim();
+            const signupPassword = signupForm.signupPassword.value.trim();
+            const confirmPassword = signupForm.confirmPassword.value.trim();
+
+            hideError('signupUsernameError');
+            hideError('signupEmailError');
+            hideError('signupPasswordError');
+            hideError('confirmPasswordError');
+
+            if (signupUsername === '') {
+                showError('signupUsernameError', 'اسم المستخدم مطلوب.');
+                isValid = false;
+            } else if (users.some(u => u.username === signupUsername)) {
+                showError('signupUsernameError', 'اسم المستخدم هذا مستخدم بالفعل.');
+                isValid = false;
+            }
+
+            if (signupEmail === '') {
+                showError('signupEmailError', 'البريد الإلكتروني مطلوب.');
+                isValid = false;
+            } else if (!validateEmail(signupEmail)) {
+                showError('signupEmailError', 'صيغة البريد الإلكتروني غير صحيحة.');
+                isValid = false;
+            } else if (users.some(u => u.email === signupEmail)) {
+                showError('signupEmailError', 'البريد الإلكتروني هذا مستخدم بالفعل.');
+                isValid = false;
+            }
+
+            if (signupPassword === '') {
+                showError('signupPasswordError', 'كلمة المرور مطلوبة.');
+                isValid = false;
+            } else if (signupPassword.length < 6) {
+                showError('signupPasswordError', 'يجب أن تكون كلمة المرور 6 أحرف على الأقل.');
+                isValid = false;
+            }
+
+            if (confirmPassword === '') {
+                showError('confirmPasswordError', 'تأكيد كلمة المرور مطلوب.');
+                isValid = false;
+            } else if (signupPassword !== confirmPassword) {
+                showError('confirmPasswordError', 'كلمة المرور وتأكيدها غير متطابقين.');
+                isValid = false;
+            }
+
+            if (isValid) {
+                users.push({ username: signupUsername, email: signupEmail, password: signupPassword });
+                alert('تم إنشاء الحساب بنجاح! يمكنك الآن تسجيل الدخول.');
+                signupFormContainer.style.display = 'none';
+                loginFormContainer.style.display = 'block';
+                signupForm.reset();
+            }
+        })  </script>
+</body>
+</html>

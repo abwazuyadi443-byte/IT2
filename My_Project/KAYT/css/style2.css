@@ -1,0 +1,170 @@
+body {
+    margin: 0; 
+    font-family: sans-serif; 
+    background-color: #F5F5DC; 
+}
+
+
+.navbar {
+    background-color: #733407;
+    padding: 10px 20px; 
+    color: #F5DEB3; 
+}
+
+
+.navbar-content {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+
+.logo-area {
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.logo-area img {
+    width: 150px; 
+    height: auto;
+}
+
+.logo-title {
+    font-size: 24px; 
+    margin: 0; 
+}
+
+
+.nav-menu {
+    list-style: none; 
+    display: flex; 
+    margin: 0;
+    padding: 0;
+    gap: 25px; 
+}
+
+.nav-item a {
+    text-decoration: none; 
+    color: #F5DEB3; 
+    font-size: 18px; 
+    font-weight: bold; 
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s; 
+}
+
+
+.nav-item a:hover {
+    background-color: rgba(255, 255, 255, 0.2); 
+}
+
+
+.page-content {
+    padding: 20px;
+    color: #333; 
+}
+
+
+.MOR {
+     background-color: #d9c89d;
+     color: #333;
+    overflow: auto;
+    width: 400px;
+}
+
+
+.MAR {
+    overflow: auto;
+    width: 600px;
+}
+
+
+.ali {
+     background-color: #5c2010 ;
+     color:#d9c89d;
+    width: 150px;
+}
+
+
+
+.moh {
+     background-color: #5c2010 ;
+     color:#d9c89d;
+    width: 300px;
+}
+
+
+.footer-bottom{
+
+    background-color: #5c2010 ;
+     color:#d9c89d;
+    width: 300px;
+}
+
+
+.tart {
+
+ width: 300px;
+  list-style: none;
+}
+
+.tarteb {
+
+ width: 400px;
+}
+
+.fagah {
+
+  width: 600px;  
+}
+
+.wao{
+ background-color: #d9c89d;
+     color: #333; 
+   width: 500px; 
+}
+
+
+.etas {
+    list-style: none;
+  background-color: #dea074;
+    padding: 10px 20px; 
+    color: #4b4944;    
+    width: 600px;
+}
+
+.etasme a {
+
+    text-decoration: none; 
+    color: #080706;
+    font-weight: bold;
+}
+
+.etasme a:hover {
+background-color: rgba(255, 255, 255, 0.2);
+
+}
+
+
+.decr {
+ background-color: #dea074;
+  font-weight: bold; 
+  color: #4b4944; 
+   width: 400px; 
+}
+
+@media screen and (max-width:768px) {
+    body {
+       background-color: #d9d9aa; 
+    }
+}
+
+
+@media screen and (min-width:769px) {
+    body {
+       background-color: #6a6a4a; 
+    }
+}
